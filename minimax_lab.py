@@ -1,21 +1,21 @@
 import random
 
 # Estructura de datos base del juego
-TAMANO = 5
-MAX_TURNOS_RATON = 10
+tamano = 5
+max_turnos_raton = 10
 # Profundidad maxima de busqueda para MiniMax.
-PROFUNDIDAD_MAX = 3
-DIRECCIONES = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-TECLAS = {'w': (-1, 0), 'a': (0, -1), 's': (1, 0), 'd': (0, 1)}
+profundidad_max = 3
+direcciones = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+teclas = {'w': (-1, 0), 'a': (0, -1), 's': (1, 0), 'd': (0, 1)}
 
 
 def esta_en_tablero(pos):
-    return 0 <= pos[0] < TAMANO and 0 <= pos[1] < TAMANO
+    return 0 <= pos[0] < tamano and 0 <= pos[1] < tamano
 
 
 def movimientos_posibles(pos):
     # Expansion de estados: hijos del nodo actual en el arbol de juego.
-    return [(pos[0] + dr, pos[1] + dc) for dr, dc in DIRECCIONES if esta_en_tablero((pos[0] + dr, pos[1] + dc))]
+    return [(pos[0] + dr, pos[1] + dc) for dr, dc in direcciones if esta_en_tablero((pos[0] + dr, pos[1] + dc))]
 
 
 def distancia_manhattan(a, b):
@@ -26,7 +26,7 @@ def distancia_manhattan(a, b):
 def estado_terminal(raton, gato, turnos_raton):
     if raton == gato:
         return True, -100
-    if turnos_raton >= MAX_TURNOS_RATON:
+    if turnos_raton >= max_turnos_raton:
         return True, 100
     return False, 0
 
@@ -36,7 +36,7 @@ def evaluar_estado(raton, gato, turnos_raton):
     termino, valor = estado_terminal(raton, gato, turnos_raton)
     if termino:
         return valor
-    return distancia_manhattan(raton, gato) * 5 + (MAX_TURNOS_RATON - turnos_raton) * 2
+    return distancia_manhattan(raton, gato) * 5 + (max_turnos_raton - turnos_raton) * 2
 
 
 def minimax(raton, gato, turnos_raton, turno_raton, profundidad):
@@ -68,7 +68,7 @@ def mejor_movimiento_ia(raton, gato, turnos_raton, turno_raton):
         mejor_valor = -10**9
         mejor_mov = candidatos[0]
         for mov in candidatos:
-            val = minimax(mov, gato, turnos_raton + 1, False, PROFUNDIDAD_MAX - 1)
+            val = minimax(mov, gato, turnos_raton + 1, False, profundidad_max - 1)
             if val > mejor_valor:
                 mejor_valor = val
                 mejor_mov = mov
@@ -78,7 +78,7 @@ def mejor_movimiento_ia(raton, gato, turnos_raton, turno_raton):
     mejor_valor = 10**9
     mejor_mov = candidatos[0]
     for mov in candidatos:
-        val = minimax(raton, mov, turnos_raton, True, PROFUNDIDAD_MAX - 1)
+        val = minimax(raton, mov, turnos_raton, True, profundidad_max - 1)
         if val < mejor_valor:
             mejor_valor = val
             mejor_mov = mov
@@ -87,7 +87,7 @@ def mejor_movimiento_ia(raton, gato, turnos_raton, turno_raton):
 
 def dibujar_tablero(raton, gato):
     # Tablero como matriz bidimensional (lista de listas).
-    grilla = [['.' for _ in range(TAMANO)] for _ in range(TAMANO)]
+    grilla = [['.' for _ in range(tamano)] for _ in range(tamano)]
     grilla[raton[0]][raton[1]] = 'R'
     grilla[gato[0]][gato[1]] = 'G'
     print('\n'.join(' '.join(fila) for fila in grilla))
@@ -107,8 +107,8 @@ def pedir_movimiento(pos):
         tecla = input('Movimiento [W/A/S/D] o salir: ').strip().lower()
         if tecla == ('salir'):
             return None
-        if tecla in TECLAS:
-            nueva_pos = (pos[0] + TECLAS[tecla][0], pos[1] + TECLAS[tecla][1])
+        if tecla in teclas:
+            nueva_pos = (pos[0] + teclas[tecla][0], pos[1] + teclas[tecla][1])
             if nueva_pos in validos:
                 return nueva_pos
         print('Movimiento invalido.')
@@ -116,16 +116,16 @@ def pedir_movimiento(pos):
 
 def iniciar_juego():
     rol = pedir_rol()
-    raton = (random.randrange(TAMANO), random.randrange(TAMANO))
+    raton = (random.randrange(tamano), random.randrange(tamano))
     gato = raton
     while gato == raton:
-        gato = (random.randrange(TAMANO), random.randrange(TAMANO))
+        gato = (random.randrange(tamano), random.randrange(tamano))
 
     turno_raton = True
     turnos_raton = 0
 
     while True:
-        print(f'\nTurno del {"raton" if turno_raton else "gato"} | Turnos raton: {turnos_raton}/{MAX_TURNOS_RATON}')
+        print(f'\nTurno del {"raton" if turno_raton else "gato"} | Turnos raton: {turnos_raton}/{max_turnos_raton}')
         dibujar_tablero(raton, gato)
 
         termino, valor = estado_terminal(raton, gato, turnos_raton)
@@ -155,4 +155,4 @@ def iniciar_juego():
                 gato = mejor_movimiento_ia(raton, gato, turnos_raton, False)
             turno_raton = True
 
-iniciar_juego()      
+iniciar_juego()
