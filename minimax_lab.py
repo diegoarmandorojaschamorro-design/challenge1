@@ -5,12 +5,15 @@ tamaño = 5
 max_turnos_raton = 10
 # Profundidad maxima de busqueda para MiniMax.
 profundidad_max = 3
+# Lista de movimientos posibles
 direcciones = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+# A las keys [w/s/a/d] le dan valor osea un diccionario
 teclas = {'w': (-1, 0), 'a': (0, -1), 's': (1, 0), 'd': (0, 1)}
 
 
 def esta_en_tablero(pos):
     return 0 <= pos[0] < tamaño and 0 <= pos[1] < tamaño
+    
 
 
 def movimientos_posibles(pos):
@@ -21,7 +24,7 @@ def movimientos_posibles(pos):
 def distancia_manhattan(a, b):
     # Distancia Manhattan
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
-
+          # Distancia vertical + Distancia horizontal
 
 def estado_terminal(raton, gato, turnos_raton):
     if raton == gato:
@@ -37,7 +40,7 @@ def evaluar_estado(raton, gato, turnos_raton):
     if termino:
         return valor
     return distancia_manhattan(raton, gato) * 5 + (max_turnos_raton - turnos_raton) * 2
-
+        
 
 def minimax(raton, gato, turnos_raton, turno_raton, profundidad):
     # Funcion MiniMax recursiva (maximiza raton, minimiza gato).
