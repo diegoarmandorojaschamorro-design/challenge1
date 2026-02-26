@@ -35,12 +35,13 @@ def estado_terminal(raton, gato, turnos_raton):
 
 
 def evaluar_estado(raton, gato, turnos_raton):
-    # Heuristica: combina distancia y turnos restantes para estimar ventaja.
     termino, valor = estado_terminal(raton, gato, turnos_raton)
     if termino:
         return valor
+    # Heuristica: combina distancia y turnos restantes para estimar ventaja del raton.
     return distancia_manhattan(raton, gato) * 5 + (max_turnos_raton - turnos_raton) * 2
-        
+          # la distancia entre el raton y el gato lo multiplica por * 5 osea le da un valor de peso prioritario al minimax elevado 
+          # y en turnos restantes tambien le da un valor pero menor para que asi el minimax priorize en este caso la distancia que al turno restante
 
 def minimax(raton, gato, turnos_raton, turno_raton, profundidad):
     # Funcion MiniMax recursiva (maximiza raton, minimiza gato).
