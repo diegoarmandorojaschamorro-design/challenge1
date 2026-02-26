@@ -1,7 +1,7 @@
 import random
 
 # Estructura de datos base del juego
-tamano = 5
+tamaño = 5
 max_turnos_raton = 10
 # Profundidad maxima de busqueda para MiniMax.
 profundidad_max = 3
@@ -10,7 +10,7 @@ teclas = {'w': (-1, 0), 'a': (0, -1), 's': (1, 0), 'd': (0, 1)}
 
 
 def esta_en_tablero(pos):
-    return 0 <= pos[0] < tamano and 0 <= pos[1] < tamano
+    return 0 <= pos[0] < tamaño and 0 <= pos[1] < tamaño
 
 
 def movimientos_posibles(pos):
@@ -87,7 +87,7 @@ def mejor_movimiento_ia(raton, gato, turnos_raton, turno_raton):
 
 def dibujar_tablero(raton, gato):
     # Tablero como matriz bidimensional (lista de listas).
-    grilla = [['.' for _ in range(tamano)] for _ in range(tamano)]
+    grilla = [['.' for _ in range(tamaño)] for _ in range(tamaño)]
     grilla[raton[0]][raton[1]] = 'R'
     grilla[gato[0]][gato[1]] = 'G'
     print('\n'.join(' '.join(fila) for fila in grilla))
@@ -116,10 +116,10 @@ def pedir_movimiento(pos):
 
 def iniciar_juego():
     rol = pedir_rol()
-    raton = (random.randrange(tamano), random.randrange(tamano))
+    raton = (random.randrange(tamaño), random.randrange(tamaño))
     gato = raton
     while gato == raton:
-        gato = (random.randrange(tamano), random.randrange(tamano))
+        gato = (random.randrange(tamaño), random.randrange(tamaño))
 
     turno_raton = True
     turnos_raton = 0
