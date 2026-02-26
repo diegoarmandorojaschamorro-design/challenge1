@@ -155,6 +155,4 @@ def iniciar_juego():
                 gato = mejor_movimiento_ia(raton, gato, turnos_raton, False)
             turno_raton = True
 
-
-if __name__ == '__main__':
-    iniciar_juego()      
+iniciar_juego()      
